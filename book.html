@@ -689,7 +689,6 @@
     </button>
     <nav aria-label="Main navigation" class="site-nav">
       <ul id="primary-menu">
-        <li><a href="/">Home</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/corporate-events">Corporate Events</a></li>
         <li><a href="/occasions">Occasions</a></li>
@@ -1584,7 +1583,7 @@
         aria-live="polite"
         role="status">
         <div class="bb-unlock-success">
-          <p class="bb-unlock-check" aria-hidden="true">&#10003;</p>
+          <div class="bb-unlock-check" aria-hidden="true">&#10003;</div>
           <p class="bb-unlock-msg">Details saved! Your quote PDF is ready.</p>
         </div>
         <button
@@ -1612,7 +1611,7 @@
           <p>Your $100 deposit is applied toward your final balance. It is refundable if you cancel more than 14 days before your event and non-refundable if you cancel within 14 days of your event.</p>
           <div class="bb-ack">
             <input type="checkbox" id="ack-full" data-pay-gate="bb-reserve-btn">
-            <label for="ack-full">I acknowledge that I have been provided access to the <a href="/rental-agreement" target="_blank" rel="noopener">Rental Agreement<span class="sr-only"> (opens in a new tab)</span></a> and understand that a $100 deposit reserves my event date. I understand that I must sign the Rental Agreement before my event or delivery of rental equipment. I agree that my $100 deposit will be applied toward my final balance, is refundable if I cancel more than 14 days before my event, and is non-refundable if I cancel within 14 days of my event.</label>
+            <label for="ack-full">I acknowledge that I have been provided access to the <a href="/rental-agreement#main" target="_blank" rel="noopener">Rental Agreement<span class="sr-only"> (opens in a new tab)</span></a> and understand that a $100 deposit reserves my event date. I understand that I must sign the Rental Agreement before my event or delivery of rental equipment. I agree that my $100 deposit will be applied toward my final balance, is refundable if I cancel more than 14 days before my event, and is non-refundable if I cancel within 14 days of my event.</label>
           </div>
           <p class="bb-ack-hint" id="ack-full-hint">Check the box above to continue to payment.</p>
         </div>
@@ -2187,7 +2186,7 @@ function showPremiumAddonsStep() {
   document.querySelectorAll('.bk-step.active').forEach(function(s) { s.classList.remove('active'); });
   var target = document.getElementById('step-premium-addons');
   if (target) target.classList.add('active');
-  onCollectionStep = false;
+  onCollectionStep = true;  /* add-ons are part of the Collection step (3B) in the progress bar */
   onGuestCountStep = false;
   renderProgress();
   updateStepAriaHidden();

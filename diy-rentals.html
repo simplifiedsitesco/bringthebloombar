@@ -122,7 +122,7 @@
   .product-card .body{ padding:16px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .product-card h3{ font-size:17px; margin:0; }
   .product-card .desc{ font-size:13.5px; color:var(--text-muted); margin:0 0 4px; }
-  .product-card .price{ font-family:'Playfair Display', serif; font-size:19px; color:var(--text-dark); font-weight:700; }
+  .product-card .price{ font-family:'Playfair Display', serif; font-size:19px; color:var(--text-dark); font-weight:700; margin:1em 0; }
   .product-card .price small{ font-family:'Inter',sans-serif; font-size:12px; font-weight:500; color:var(--text-muted); }
 
   .avail-badge{
@@ -375,7 +375,7 @@
           <div class="body">
             <h3>Boho Bloom Bundle</h3>
             <p class="desc">Cart + umbrella, for a styled outdoor setup.</p>
-            <p class="price">$84<small>/day</small></p>
+            <div class="price">$84<small>/day</small></div>
             <p class="avail-badge checking" data-avail-for="boho-bloom-bundle">Select dates to check availability</p>
             <div class="qty-row">
               <label for="qty-boho">Qty</label>
@@ -404,7 +404,7 @@
           <div class="body">
             <h3>The Bloom Bar Deluxe</h3>
             <p class="desc">Cart + display bar + umbrella. Our fullest DIY setup.</p>
-            <p class="price">$149<small>/day</small></p>
+            <div class="price">$149<small>/day</small></div>
             <p class="avail-badge checking" data-avail-for="complete-bloom-bar">Select dates to check availability</p>
             <div class="qty-row">
               <label for="qty-complete">Qty</label>
@@ -445,7 +445,7 @@
           <div class="body">
             <h3>25 Guest DIY Flower Bar</h3>
             <p class="desc">Romantic pink, white and lavender</p>
-            <p class="price">$250</p>
+            <div class="price">$250</div>
             <p class="pkg-stems">165 stems total &middot; ~6.6 stems per guest</p>
             <details class="stem-list" id="stems-25guest">
               <summary>View stem breakdown</summary>
@@ -644,6 +644,20 @@
       if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); }
     });
   })();
+</script>
+<script>
+/* Booqable adds links whose title just repeats their text (e.g. "Powered by Booqable");
+   remove those redundant titles so screen readers don't hear the text twice. */
+(function () {
+  function clean(root) {
+    (root.querySelectorAll ? root : document).querySelectorAll('[title]').forEach(function (el) {
+      var t = (el.getAttribute('title') || '').trim().toLowerCase();
+      if (t && t === (el.textContent || '').trim().toLowerCase()) el.removeAttribute('title');
+    });
+  }
+  new MutationObserver(function () { clean(document); }).observe(document.body, { childList: true, subtree: true });
+  clean(document);
+})();
 </script>
 </body>
 </html>
