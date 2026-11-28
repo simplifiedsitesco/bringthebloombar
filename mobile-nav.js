@@ -27,4 +27,12 @@
   window.addEventListener('resize', function () {
     if (window.innerWidth >= 768) closeMenu();
   });
+
+  // Esc closes the open menu and returns focus to the menu button
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
 })();
