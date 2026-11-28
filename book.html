@@ -45,7 +45,7 @@
 
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .bk-wrap { max-width: 720px; margin: 0 auto; padding: 2rem 1rem 5rem; }
-    .trust-bar { background: #fff; border-bottom: 0.5px solid #f4c0d1; text-align: center; padding: 0.5rem 1rem; font-size: 11px; color: #6b4c5e; letter-spacing: 0.01em; }
+    .trust-bar { background: #fff; border-bottom: 0.5px solid #f4c0d1; text-align: center; padding: 0.5rem 1rem; font-size: 12px; color: #6b4c5e; letter-spacing: 0.01em; }
     .trust-bar .sep { color: #b32566; margin: 0 0.4rem; }
 
     /* Progress bar */
@@ -53,12 +53,12 @@
     .bk-step-item { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; flex-shrink: 0; }
     .bk-step-dot { width: 10px; height: 10px; border-radius: 50%; background: #f4c0d1; border: none; transition: background 0.2s; }
     .bk-step-item.active .bk-step-dot, .bk-step-item.done .bk-step-dot { background: #d4537e; }
-    .bk-step-label { font-size: 10px; color: #7a5a6a; white-space: nowrap; font-family: "Inter", sans-serif; }
+    .bk-step-label { font-size: 12px; color: #7a5a6a; white-space: nowrap; font-family: "Inter", sans-serif; }
     .bk-step-item.active .bk-step-label { color: #993556; font-weight: 600; }
     .bk-step-item.done .bk-step-label { color: #6b4c5e; }
     .bk-step-connector { width: 32px; height: 0.5px; background: #f4c0d1; align-self: flex-start; margin-top: 4px; flex-shrink: 0; transition: background 0.2s; }
     .bk-step-connector.done { background: #d4537e; }
-    @media (max-width: 480px) { .bk-step-connector { width: 16px; } .bk-step-label { font-size: 9px; } }
+    @media (max-width: 480px) { .bk-step-connector { width: 16px; } .bk-step-label { font-size: 12px; } }
     /* Clickable back-navigation on completed progress steps */
     button.bk-step-item.done { cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     button.bk-step-item.done:hover .bk-step-dot { box-shadow: 0 0 0 3px rgba(212, 83, 126, 0.25); }
@@ -70,7 +70,7 @@
     /* Step sections */
     .bk-step { display: none; }
     .bk-step.active { display: block; }
-    .bk-eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #b32566; font-weight: 600; margin: 0 0 0.5rem; font-family: "Inter", sans-serif; }
+    .bk-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #b32566; font-weight: 600; margin: 0 0 0.5rem; font-family: "Inter", sans-serif; }
     .bk-h1 { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: #3d1a2e; margin: 0 0 0.5rem; line-height: 1.25; }
     .bk-subtext { font-size: 13px; color: #6b4c5e; margin: 0 0 1.75rem; }
 
@@ -88,11 +88,11 @@
     .bk-card:last-child { border-bottom: none !important; }
     .bk-card[aria-checked="true"] { border: 1.5px solid #d4537e !important; background: #fdf6f9; }
     .bk-card:focus-visible { outline: 2px solid #72243e; outline-offset: 3px; }
-    .bk-card-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #b32566; font-weight: 600; margin: 0 0 0.3rem; }
+    .bk-card-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #b32566; font-weight: 600; margin: 0 0 0.3rem; }
     .bk-card-title { font-family: "Playfair Display", Georgia, serif; font-size: 15px; color: #3d1a2e; margin: 0 0 0.4rem; }
     .bk-card-rule { border: none; border-top: 0.5px solid #f4c0d1; margin: 0.4rem 0 0.5rem; }
     .bk-card-desc { font-size: 12px; color: #6b4c5e; margin: 0 0 0.4rem; line-height: 1.6; }
-    .bk-card-price { font-size: 11px; color: #3d1a2e; font-weight: 600; margin: 0.4rem 0 0; }
+    .bk-card-price { font-size: 12px; color: #3d1a2e; font-weight: 600; margin: 0.4rem 0 0; }
 
     /* 2-col card grid */
     .bk-card-grid-2 { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
@@ -114,7 +114,7 @@
     ul.bk-card-desc li::before { content: "—"; position: absolute; left: 0; color: #f4c0d1; font-weight: 300; }
 
     /* Inline validation */
-    .bk-error { font-size: 11px; color: #b32566; margin: 0.25rem 0 0.75rem; display: none; }
+    .bk-error { font-size: 12px; color: #b32566; margin: 0.25rem 0 0.75rem; display: none; }
     .bk-error.visible { display: block; }
 
     /* CTA button */
@@ -134,7 +134,7 @@
     .bk-cta-row { display: flex; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: 0.75rem; }
 
     /* Trust line */
-    .bk-trust-line { font-style: italic; font-size: 11px; color: #6b4c5e; border-top: 0.5px solid #f4c0d1; padding-top: 0.75rem; margin-top: 0.5rem; }
+    .bk-trust-line { font-style: italic; font-size: 12px; color: #6b4c5e; border-top: 0.5px solid #f4c0d1; padding-top: 0.75rem; margin-top: 0.5rem; }
 
     /* Palette cards */
     .bk-palette-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
@@ -143,7 +143,7 @@
     .bk-palette-card[aria-checked="true"] { border: 1.5px solid #d4537e !important; background: #fdf6f9; }
     .bk-palette-card:focus-visible { outline: 2px solid #72243e; outline-offset: 3px; }
     .bk-palette-name { font-family: "Playfair Display", Georgia, serif; font-size: 14px; color: #3d1a2e; margin: 0 0 0.25rem; }
-    .bk-palette-desc { font-size: 11px; color: #6b4c5e; margin: 0 0 0.6rem; }
+    .bk-palette-desc { font-size: 12px; color: #6b4c5e; margin: 0 0 0.6rem; }
     .bk-swatches { display: flex; gap: 6px; }
     .bk-swatch { width: 24px; height: 24px; border-radius: 50%; }
 
@@ -158,15 +158,15 @@
     .bk-addon-card { padding: 0.75rem; border: 1.5px solid transparent; border-radius: 6px; cursor: pointer; background: #fff; border: 0.5px solid #f4c0d1; text-align: left; transition: border-color 0.15s, background 0.15s; }
     .bk-addon-card[aria-pressed="true"] { border: 1.5px solid #d4537e; background: #fdf6f9; }
     .bk-addon-card:focus-visible { outline: 2px solid #72243e; outline-offset: 3px; }
-    .bk-addon-img { background: #fbeaf0; height: 80px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #7a5a6a; margin-bottom: 0.5rem; text-align: center; padding: 0.25rem; }
+    .bk-addon-img { background: #fbeaf0; height: 80px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #7a5a6a; margin-bottom: 0.5rem; text-align: center; padding: 0.25rem; }
     .bk-addon-name { font-size: 12px; font-weight: 500; color: #3d1a2e; margin: 0 0 0.2rem; }
-    .bk-addon-price { font-size: 10px; color: #6b4c5e; margin: 0; }
+    .bk-addon-price { font-size: 12px; color: #6b4c5e; margin: 0; }
 
     /* Quantity rows */
     .bk-qty-row { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 0.5px solid #f4c0d1; }
     .bk-qty-info { flex: 1; }
     .bk-qty-name { font-size: 12px; font-weight: 500; color: #3d1a2e; margin: 0 0 0.15rem; }
-    .bk-qty-price { font-size: 11px; color: #6b4c5e; margin: 0; }
+    .bk-qty-price { font-size: 12px; color: #6b4c5e; margin: 0; }
     .bk-qty-ctrl { display: flex; align-items: center; gap: 0.5rem; }
     .bk-qty-btn { width: 28px; height: 28px; border-radius: 50%; border: 0.5px solid #f4c0d1; background: #fff; color: #d4537e; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; font-family: "Inter", sans-serif; transition: background 0.15s; }
     .bk-qty-btn:hover { background: #fbeaf0; }
@@ -189,7 +189,7 @@
 
     /* Quote summary */
     .bk-quote-box { background: #fff; border: 0.5px solid #f4c0d1; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.25rem; }
-    .bk-quote-title { font-size: 10px; text-transform: uppercase; color: #7a5a6a; letter-spacing: 0.08em; margin: 0 0 1rem; font-family: "Inter", sans-serif; }
+    .bk-quote-title { font-size: 12px; text-transform: uppercase; color: #7a5a6a; letter-spacing: 0.08em; margin: 0 0 1rem; font-family: "Inter", sans-serif; }
     .bk-line-item { display: flex; justify-content: space-between; font-size: 12px; color: #6b4c5e; padding: 0.5rem 0; border-bottom: 0.5px solid #f4c0d1; }
     .bk-line-item:last-child { border-bottom: none; }
     .bk-line-deposit { color: #b32566; font-weight: 600; }
@@ -206,8 +206,8 @@
 
     /* Save quote block */
     .bk-save-quote { background: #fff; border: 0.5px solid #f4c0d1; border-radius: 6px; padding: 1rem; margin-bottom: 1.5rem; }
-    .bk-save-title { font-size: 11px; font-weight: 500; color: #6b4c5e; margin: 0 0 0.25rem; }
-    .bk-save-sub { font-size: 10px; color: #6b4c5e; margin: 0 0 0.75rem; }
+    .bk-save-title { font-size: 12px; font-weight: 500; color: #6b4c5e; margin: 0 0 0.25rem; }
+    .bk-save-sub { font-size: 12px; color: #6b4c5e; margin: 0 0 0.75rem; }
     .bk-save-row { display: flex; gap: 0.5rem; align-items: flex-end; flex-wrap: wrap; }
     .bk-save-row .bk-input { flex: 1; min-width: 160px; }
 
@@ -216,7 +216,7 @@
     .bk-skip-link:focus-visible { outline: 2px solid #72243e; outline-offset: 3px; }
 
     /* Section label */
-    .bk-section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #7a5a6a; font-weight: 600; margin: 1.5rem 0 0.75rem; font-family: "Inter", sans-serif; }
+    .bk-section-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7a5a6a; font-weight: 600; margin: 1.5rem 0 0.75rem; font-family: "Inter", sans-serif; }
 
     /* Proof line */
     .bk-proof { font-style: italic; font-size: 12px; color: #6b4c5e; text-align: center; margin-bottom: 1rem; }
@@ -228,20 +228,20 @@
     .bk-step.active { animation: bk-fade 0.22s ease; }
 
     /* Deposit note on card */
-    .bk-deposit-note { font-size: 10px; color: #6b4c5e; margin: 0.25rem 0 0; }
+    .bk-deposit-note { font-size: 12px; color: #6b4c5e; margin: 0.25rem 0 0; }
 
     /* Final note */
-    .bk-final-note { font-size: 11px; color: #6b4c5e; text-align: center; margin-top: 0.75rem; }
+    .bk-final-note { font-size: 12px; color: #6b4c5e; text-align: center; margin-top: 0.75rem; }
 
     /* Arrangement tag */
-    .bk-card-tag { font-size: 10px; color: #6b4c5e; font-style: italic; margin: 0.3rem 0 0; }
+    .bk-card-tag { font-size: 12px; color: #6b4c5e; font-style: italic; margin: 0.3rem 0 0; }
 
     /* ---- DIY Path Styles ---- */
     .diy-eyebrow { color: #993556 !important; }
 
     /* Date picker instruction + trust line */
     .diy-datepicker-label { font-size: 12px; color: #6b4c5e; margin-bottom: 0.75rem; font-family: "Inter", sans-serif; }
-    .diy-trust-line { font-size: 11px; color: #7a5a6a; margin-top: 0.75rem; margin-bottom: 1.5rem; font-family: "Inter", sans-serif; }
+    .diy-trust-line { font-size: 12px; color: #7a5a6a; margin-top: 0.75rem; margin-bottom: 1.5rem; font-family: "Inter", sans-serif; }
     .diy-sep { color: #d4537e; margin: 0 0.2rem; }
 
     /* Booqable native product cards */
@@ -252,24 +252,24 @@
 
     /* Cart confirmation bar */
     .diy-cart-bar { background: #fff; border: 0.5px solid #f4c0d1; border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 2rem; display: flex; gap: 0.5rem; align-items: flex-start; flex-wrap: wrap; }
-    .diy-cart-label { font-size: 11px; color: #7a5a6a; font-family: "Inter", sans-serif; white-space: nowrap; }
+    .diy-cart-label { font-size: 12px; color: #7a5a6a; font-family: "Inter", sans-serif; white-space: nowrap; }
     .diy-cart-contents { font-size: 12px; font-weight: 500; color: #3d1a2e; font-family: "Inter", sans-serif; }
 
     /* Add-on section label */
-    .diy-section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #d4537e; font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 0.5px solid #f4c0d1; font-family: "Inter", sans-serif; }
+    .diy-section-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #d4537e; font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 0.5px solid #f4c0d1; font-family: "Inter", sans-serif; }
 
     /* Add-on rows */
     .diy-addon-row { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 0.5px solid #f4c0d1; gap: 1rem; }
     .diy-addon-info { flex: 1; }
     .diy-addon-name { font-size: 13px; font-weight: 500; color: #3d1a2e; margin: 0 0 0.15rem; font-family: "Inter", sans-serif; }
-    .diy-addon-desc { font-size: 11px; color: #6b4c5e; margin: 0 0 0.25rem; font-family: "Inter", sans-serif; }
+    .diy-addon-desc { font-size: 12px; color: #6b4c5e; margin: 0 0 0.25rem; font-family: "Inter", sans-serif; }
     .diy-addon-price { font-size: 13px; color: #3d1a2e; margin: 0; font-family: "Inter", sans-serif; }
-    .diy-notify-link { font-size: 11px; color: #d4537e; text-decoration: underline; white-space: nowrap; font-family: "Inter", sans-serif; flex-shrink: 0; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+    .diy-notify-link { font-size: 12px; color: #d4537e; text-decoration: underline; white-space: nowrap; font-family: "Inter", sans-serif; flex-shrink: 0; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
     .diy-notify-link:focus-visible { outline: 2px solid #72243e; outline-offset: 3px; }
-    .diy-scissors-toggle { background: transparent; color: #7a5a6a; border: 0.5px solid #f4c0d1; border-radius: 20px; padding: 6px 16px; font-size: 11px; font-family: "Inter", sans-serif; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.15s, color 0.15s, border-color 0.15s; min-height: 44px; }
+    .diy-scissors-toggle { background: transparent; color: #7a5a6a; border: 0.5px solid #f4c0d1; border-radius: 20px; padding: 6px 16px; font-size: 12px; font-family: "Inter", sans-serif; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.15s, color 0.15s, border-color 0.15s; min-height: 44px; }
     .diy-scissors-toggle[aria-pressed="true"] { background: #fbeaf0; color: #d4537e; border-color: #d4537e; }
     .diy-scissors-toggle:focus-visible { outline: 2px solid #72243e; outline-offset: 3px; }
-    .diy-scissors-note { font-size: 10px; color: #7a5a6a; font-style: italic; margin-top: 0.25rem; font-family: "Inter", sans-serif; }
+    .diy-scissors-note { font-size: 12px; color: #7a5a6a; font-style: italic; margin-top: 0.25rem; font-family: "Inter", sans-serif; }
 
     /* Checkout block */
     .diy-checkout-block { border-top: 0.5px solid #f4c0d1; margin-top: 2rem; padding-top: 1.5rem; }
@@ -281,14 +281,14 @@
       .diy-checkout-btn { width: 100%; justify-content: center; min-height: 52px; font-size: 14px; }
       .diy-notify-link { min-height: 52px; }
     }
-    .diy-checkout-note { font-size: 11px; color: #7a5a6a; margin: 0.5rem 0 0; font-family: "Inter", sans-serif; }
+    .diy-checkout-note { font-size: 12px; color: #7a5a6a; margin: 0.5rem 0 0; font-family: "Inter", sans-serif; }
 
     /* Booqable product grid */
     .bk-booqable-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.5rem; }
     @media (min-width: 520px) { .bk-booqable-grid { grid-template-columns: 1fr 1fr; } }
 
     /* Confirmation line (date · city · delivery) */
-    .bk-confirm-line { font-size: 11px; color: #7a5a6a; margin: 0 0 1rem; letter-spacing: 0.01em; min-height: 1em; }
+    .bk-confirm-line { font-size: 12px; color: #7a5a6a; margin: 0 0 1rem; letter-spacing: 0.01em; min-height: 1em; }
     .bk-confirm-line:empty { display: none; }
 
     /* Booqable iframe baseline */
@@ -315,23 +315,23 @@
         gap: 0.75rem !important;
       }
       .nav-link {
-        font-size: 10px !important;
+        font-size: 12px !important;
       }
       .nav-cta {
-        font-size: 10px !important;
+        font-size: 12px !important;
         padding: 6px 12px !important;
       }
 
       /* TRUST BAR */
       .trust-bar {
-        font-size: 10px !important;
+        font-size: 12px !important;
         padding: 0.5rem 1.25rem !important;
         line-height: 1.6 !important;
       }
 
       /* PROGRESS BAR */
       .step-label, .prog-label, .bk-step-label {
-        font-size: 8px !important;
+        font-size: 12px !important;
         white-space: normal !important;
       }
       .step-dot, .prog-dot, .bk-step-dot {
@@ -484,6 +484,18 @@
 
     } /* end @media (max-width: 640px) */
 
+  /* Phones: 12px step labels wrap per word; add-on cards in two shrinkable columns */
+  @media (max-width: 480px) {
+    .bk-progress .bk-step-label { width: min-content; text-align: center; line-height: 1.25; }
+    .bk-progress .bk-step-connector { width: 8px !important; }
+    .bk-progress button.bk-step-item { padding: 2px !important; justify-content: flex-start !important; }
+    .bb-addon-grid-premium { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 360px) {
+    .bk-progress { padding-left: .5rem; padding-right: .5rem; }
+    .bk-progress .bk-step-connector { width: 2px !important; }
+    .bk-progress button.bk-step-item { padding: 2px 0 !important; }
+  }
   /* ── Step-7 Quote enhancements ───────────────────────────── */
   #bb-full-actions { display:none; flex-direction:column; gap:0; width:100%; }
   #bb-full-actions.visible { display:flex; }
@@ -539,7 +551,7 @@
     font-family:Arial,sans-serif; -webkit-appearance:none;
   }
   .bb-email-input:focus { outline:3px solid #b32566; outline-offset:2px; border-color:#b32566; }
-  .bb-email-hint { font-size:11px; color:#6f5f67; margin:6px 0 0; font-family:Arial,sans-serif; }
+  .bb-email-hint { font-size:12px; color:#6f5f67; margin:6px 0 0; font-family:Arial,sans-serif; }
   .bb-send-btn { min-height:48px; padding:12px 20px; white-space:nowrap; flex-shrink:0; touch-action:manipulation; }
   .bb-send-btn:focus-visible { outline:3px solid #b32566; outline-offset:3px; }
   .bb-form-status { margin-top:12px; font-family:Arial,sans-serif; font-size:14px; min-height:0; }
@@ -577,15 +589,15 @@
 
   /* ── Live pricing preview ───────────────────────── */
   .bb-pricing-preview { background:#fff; border:0.5px solid #f4c0d1; border-radius:12px; padding:20px 24px; margin:0 0 32px; }
-  .bb-pricing-preview-label { font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:#7a5a6a; font-family:'Inter',sans-serif; margin:0 0 16px; }
+  .bb-pricing-preview-label { font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#7a5a6a; font-family:'Inter',sans-serif; margin:0 0 16px; }
   .bb-pricing-rows { display:flex; flex-direction:column; gap:12px; }
   .bb-pricing-row { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:8px; background:#fffaf8; font-family:'Inter',sans-serif; }
   .bb-pricing-row-featured { background:#fbeaf0; border:0.5px solid #f4c0d1; }
   .bb-pricing-row-name { font-size:13px; font-weight:500; color:#3d1a2e; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .bb-pricing-row-details { font-size:12px; color:#7a5a6a; white-space:nowrap; }
   .bb-pricing-row-details strong { color:#3d1a2e; font-size:14px; }
-  .bb-pricing-badge-inline { font-size:9px; font-weight:600; color:#861a4a; background:#f9e4ee; border-radius:20px; padding:2px 8px; letter-spacing:0.5px; text-transform:uppercase; }
-  .bb-pricing-disclaimer { font-size:10px; color:#7a5a6a; font-family:'Inter',sans-serif; font-style:italic; margin:16px 0 0; }
+  .bb-pricing-badge-inline { font-size:12px; font-weight:600; color:#861a4a; background:#f9e4ee; border-radius:20px; padding:2px 8px; letter-spacing:0.5px; text-transform:uppercase; }
+  .bb-pricing-disclaimer { font-size:12px; color:#7a5a6a; font-family:'Inter',sans-serif; font-style:italic; margin:16px 0 0; }
 
   @media (max-width:767px) {
     .bb-stepper-btn { width:48px; height:48px; font-size:22px; }
@@ -599,10 +611,10 @@
   .bb-collection-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:24px 0; align-items:start; }
   .bb-collection-card { text-align:left; height:100%; display:flex; flex-direction:column; }
   .bb-collection-featured { background:#fff4f8 !important; border-color:#e9b8c9 !important; border-width:1.5px !important; }
-  .bb-collection-stems { font-size:11px; color:#d4537e; font-family:'Inter',sans-serif; font-weight:500; margin:4px 0 8px; letter-spacing:0.3px; }
+  .bb-collection-stems { font-size:12px; color:#d4537e; font-family:'Inter',sans-serif; font-weight:500; margin:4px 0 8px; letter-spacing:0.3px; }
   .bb-collection-flowers { list-style:none; padding:0; margin:8px 0; display:flex; flex-direction:column; gap:6px; flex:1; }
   .bb-collection-flowers li { font-size:12px; color:#6b4c5e; font-family:'Inter',sans-serif; padding-left:16px; position:relative; }
-  .bb-collection-flowers li::before { content:"\2713"; position:absolute; left:0; color:#d4537e; font-weight:600; font-size:11px; }
+  .bb-collection-flowers li::before { content:"\2713"; position:absolute; left:0; color:#d4537e; font-weight:600; font-size:12px; }
   .bb-collection-total { font-size:12px; color:#7a5a6a; font-family:'Inter',sans-serif; font-style:italic; margin:4px 0 0; }
   @media (max-width:767px) {
     .bb-collection-grid { grid-template-columns:1fr; gap:12px; }
@@ -617,11 +629,11 @@
   .bb-lead-capture { background:#fff3f7; border:1px solid #ecd7e1; border-radius:14px; padding:24px; margin:24px 0; }
   .bb-lead-title { font-size:15px; font-weight:700; color:#3d1a2e; margin:0 0 6px; font-family:'Inter',sans-serif; }
   .bb-lead-sub { font-size:13px; color:#7a5a6a; margin:0 0 20px; font-family:'Inter',sans-serif; line-height:1.5; }
-  .bb-lead-label { display:block; font-size:11px; font-weight:600; color:#7a5a6a; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px; font-family:'Inter',sans-serif; }
+  .bb-lead-label { display:block; font-size:12px; font-weight:600; color:#7a5a6a; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px; font-family:'Inter',sans-serif; }
   .bb-email-row { display:flex; gap:10px; align-items:stretch; }
   .bb-lead-input { flex:1; padding:10px 14px; font-size:16px; border:1.5px solid #ecd7e1; border-radius:8px; color:#3d1a2e; background:#fff; min-height:48px; font-family:'Inter',sans-serif; -webkit-appearance:none; }
   .bb-lead-input:focus { outline:3px solid #b32566; outline-offset:2px; border-color:#b32566; }
-  .bb-lead-hint { font-size:11px; color:#7a5a6a; margin:6px 0 0; font-family:'Inter',sans-serif; }
+  .bb-lead-hint { font-size:12px; color:#7a5a6a; margin:6px 0 0; font-family:'Inter',sans-serif; }
   .bb-lead-submit { min-height:48px; padding:10px 18px; white-space:nowrap; flex-shrink:0; font-size:13px; }
   .bb-lead-submit:focus-visible { outline:3px solid #b32566; outline-offset:3px; }
   .bb-lead-status { margin-top:10px; font-family:'Inter',sans-serif; font-size:13px; }
@@ -645,7 +657,7 @@
   .bb-pdf-btn:hover { background:#fbeaf0; }
   .bb-pdf-btn:focus-visible { outline:3px solid #b32566; outline-offset:3px; }
   .bb-pdf-btn:disabled { opacity:0.6; cursor:not-allowed; }
-  .bb-pdf-note { font-size:11px; color:#7a5a6a; font-family:'Inter',sans-serif; margin:0; text-align:center; }
+  .bb-pdf-note { font-size:12px; color:#7a5a6a; font-family:'Inter',sans-serif; margin:0; text-align:center; }
   .bb-pdf-alt { font-size:12px; margin-top:8px; line-height:1.5; }
   .bb-pdf-alt a { color:#861a4a; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
 
@@ -709,7 +721,7 @@
     display: inline-block;
     background: #f9e4ee;
     color: #861a4a;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     padding: 3px 10px;
     border-radius: 20px;
@@ -895,7 +907,7 @@
       box-sizing: border-box;
     }
     .bk-badge {
-      font-size: 9px;
+      font-size: 12px;
       padding: 2px 8px;
     }
     .bb-highlight {
@@ -944,7 +956,7 @@
         <p class="bk-card-title">We Handle Everything</p>
         <hr class="bk-card-rule">
         <p class="bk-card-desc">Fresh flowers included. Delivery, design, setup and breakdown: $110&ndash;$125. Your guests build their own bouquets and leave with something they made.</p>
-        <p class="bk-card-price" style="color:#7a5a6a;font-weight:400;font-size:11px;">From $400 &middot; 16 guest minimum &middot; flowers included</p>
+        <p class="bk-card-price" style="color:#7a5a6a;font-weight:400;font-size:12px;">From $400 &middot; 16 guest minimum &middot; flowers included</p>
       </button>
     </div>
 
@@ -1164,7 +1176,7 @@
       <p class="bb-required-note">* Required field</p>
     </div>
 
-    <p style="font-family:'Inter',sans-serif;font-size:11px;color:#7a5a6a;border-left:2px solid #f4c0d1;padding-left:0.75rem;margin-top:1.5rem;">We&rsquo;ll review your details and get back to you within 24 hours &mdash; Monday to Friday, 8:30&nbsp;AM to 5&nbsp;PM.</p>
+    <p style="font-family:'Inter',sans-serif;font-size:12px;color:#7a5a6a;border-left:2px solid #f4c0d1;padding-left:0.75rem;margin-top:1.5rem;">We&rsquo;ll review your details and get back to you within 24 hours &mdash; Monday to Friday, 8:30&nbsp;AM to 5&nbsp;PM.</p>
 
     <div class="bk-cta-row">
       <button class="bk-btn" id="s2d-btn" aria-disabled="true" aria-label="See my full bloom bar packages and check availability" onclick="step2DetailsNext()">See my full bloom bar packages &rarr;</button>
@@ -1237,7 +1249,7 @@
     <h2 class="bk-h1" id="premium-addons-heading">Want to add premium blooms?</h2>
     <p class="bk-subtext">Add Ranunculus, Anemone, Dahlia, Orchid, Specialty Garden Roses, or Imported Peonies to your collection for $2&ndash;$4 per stem.</p>
 
-    <div class="bb-collection-grid" role="group" aria-label="Premium add-on flowers" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 24px;">
+    <div class="bb-collection-grid bb-addon-grid-premium" role="group" aria-label="Premium add-on flowers" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 24px;">
 
       <button type="button"
         class="bk-card bb-addon-toggle"
@@ -1249,7 +1261,7 @@
         onkeydown="premiumAddonKey(event,this)"
         style="min-height:44px;text-align:left;border:1.5px solid #f4c0d1;border-radius:8px;padding:12px 14px;cursor:pointer;background:#fff;font-family:'Inter',sans-serif;transition:border-color 0.15s,background 0.15s;">
         <span style="display:block;font-size:13px;font-weight:600;color:#3d1a2e;">Ranunculus</span>
-        <span style="display:block;font-size:11px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
+        <span style="display:block;font-size:12px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
       </button>
 
       <button type="button"
@@ -1262,7 +1274,7 @@
         onkeydown="premiumAddonKey(event,this)"
         style="min-height:44px;text-align:left;border:1.5px solid #f4c0d1;border-radius:8px;padding:12px 14px;cursor:pointer;background:#fff;font-family:'Inter',sans-serif;transition:border-color 0.15s,background 0.15s;">
         <span style="display:block;font-size:13px;font-weight:600;color:#3d1a2e;">Anemone</span>
-        <span style="display:block;font-size:11px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
+        <span style="display:block;font-size:12px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
       </button>
 
       <button type="button"
@@ -1275,7 +1287,7 @@
         onkeydown="premiumAddonKey(event,this)"
         style="min-height:44px;text-align:left;border:1.5px solid #f4c0d1;border-radius:8px;padding:12px 14px;cursor:pointer;background:#fff;font-family:'Inter',sans-serif;transition:border-color 0.15s,background 0.15s;">
         <span style="display:block;font-size:13px;font-weight:600;color:#3d1a2e;">Dahlia</span>
-        <span style="display:block;font-size:11px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
+        <span style="display:block;font-size:12px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
       </button>
 
       <button type="button"
@@ -1288,7 +1300,7 @@
         onkeydown="premiumAddonKey(event,this)"
         style="min-height:44px;text-align:left;border:1.5px solid #f4c0d1;border-radius:8px;padding:12px 14px;cursor:pointer;background:#fff;font-family:'Inter',sans-serif;transition:border-color 0.15s,background 0.15s;">
         <span style="display:block;font-size:13px;font-weight:600;color:#3d1a2e;">Orchid</span>
-        <span style="display:block;font-size:11px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
+        <span style="display:block;font-size:12px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
       </button>
 
       <button type="button"
@@ -1301,7 +1313,7 @@
         onkeydown="premiumAddonKey(event,this)"
         style="min-height:44px;text-align:left;border:1.5px solid #f4c0d1;border-radius:8px;padding:12px 14px;cursor:pointer;background:#fff;font-family:'Inter',sans-serif;transition:border-color 0.15s,background 0.15s;">
         <span style="display:block;font-size:13px;font-weight:600;color:#3d1a2e;">Specialty Garden Roses</span>
-        <span style="display:block;font-size:11px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
+        <span style="display:block;font-size:12px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
       </button>
 
       <button type="button"
@@ -1314,12 +1326,12 @@
         onkeydown="premiumAddonKey(event,this)"
         style="min-height:44px;text-align:left;border:1.5px solid #f4c0d1;border-radius:8px;padding:12px 14px;cursor:pointer;background:#fff;font-family:'Inter',sans-serif;transition:border-color 0.15s,background 0.15s;">
         <span style="display:block;font-size:13px;font-weight:600;color:#3d1a2e;">Imported Peonies</span>
-        <span style="display:block;font-size:11px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
+        <span style="display:block;font-size:12px;color:#7a5a6a;margin-top:2px;">$2&ndash;$4 / stem</span>
       </button>
 
     </div>
 
-    <p style="font-size:11px;color:#7a5a6a;font-family:'Inter',sans-serif;font-style:italic;margin:0 0 20px;">Pricing for add-ons is confirmed at booking based on your selections and guest count.</p>
+    <p style="font-size:12px;color:#7a5a6a;font-family:'Inter',sans-serif;font-style:italic;margin:0 0 20px;">Pricing for add-ons is confirmed at booking based on your selections and guest count.</p>
 
     <div class="bk-cta-row">
       <button class="bk-btn" onclick="premiumAddonsNext()" aria-label="Continue with selected add-ons">Continue &rarr;</button>
@@ -1647,7 +1659,7 @@
     </nav>
     <p class="footer-legal">&copy; 2026 Bring the Bloom Bar and Rentals</p>
     <p class="footer-built">Built by <a href="https://www.simplifiedsitesco.com" target="_blank" rel="noopener">SimplifiedSitesCo.com</a></p>
-    <p style="font-size: 11px; font-family: 'Inter', sans-serif; margin: 0.75rem 0 0;">Need help with your booking? Call or text <a href="tel:7142516478" style="color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px;">(714) 251-6478</a></p>
+    <p style="font-size: 12px; font-family: 'Inter', sans-serif; margin: 0.75rem 0 0;">Need help with your booking? Call or text <a href="tel:7142516478" style="color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px;">(714) 251-6478</a></p>
   </div>
 </footer>
 <script src="mobile-nav.js"></script>
@@ -2645,7 +2657,7 @@ function buildQuote() {
   }
   if (state.experience === 'full') {
     html += '<div class="bk-line-total"><span class="bk-total-label">Estimated total</span><span class="bk-total-amount">$' + (total + FULL_SERVICE_FEE_MIN) + '\u2013$' + (total + FULL_SERVICE_FEE_MAX) + '</span></div>';
-    html += '<p style="font-size:11px;color:#6b4c5e;margin:8px 0 0;line-height:1.5;font-family:\'Inter\',sans-serif;">Final total, including the ' + FULL_SERVICE_FEE_TEXT + ' delivery, design, setup and breakdown fee, confirmed within 24 hours.</p>';
+    html += '<p style="font-size:12px;color:#6b4c5e;margin:8px 0 0;line-height:1.5;font-family:\'Inter\',sans-serif;">Final total, including the ' + FULL_SERVICE_FEE_TEXT + ' delivery, design, setup and breakdown fee, confirmed within 24 hours.</p>';
   } else {
     html += '<div class="bk-line-total"><span class="bk-total-label">Estimated total</span><span class="bk-total-amount">$' + total + '</span></div>';
   }
