@@ -1649,6 +1649,7 @@
       <a href="/terms">Terms of Service</a>
       <a href="/accessibility">Accessibility</a>
       <a href="/safety-guidelines">Safety Guidelines</a>
+      <a href="/ai-info">AI Info</a>
     </nav>
     <p class="footer-legal">&copy; 2026 Bring the Bloom Bar and Rentals</p>
     <p class="footer-built">Built by <a href="https://www.simplifiedsitesco.com" target="_blank" rel="noopener">SimplifiedSitesCo.com</a></p>
@@ -2441,7 +2442,18 @@ function setupStep5() {
 var FULL_SERVICE_FEE_MIN = 110, FULL_SERVICE_FEE_MAX = 125;
 var FULL_SERVICE_FEE_TEXT = '$' + FULL_SERVICE_FEE_MIN + '\u2013$' + FULL_SERVICE_FEE_MAX;
 
-// DIY delivery by zip
+// DIY delivery: $15 plus $1.75 per mile from La Habra (Dec 2026 pricing).
+// Miles per zip match the delivery estimator on /faq. Zips without a mileage
+// show the rate, and the exact fee is confirmed within 24 hours.
+var DIY_DELIVERY_BASE = 15, DIY_DELIVERY_PER_MILE = 1.75;
+var DIY_DELIVERY_TEXT = '$15 + $1.75/mile (confirmed within 24 hours)';
+var DIY_ZIP_MILES = {"90601":5,"90602":5,"90603":6,"90604":6,"90605":7,"90606":7,"90620":9,"90621":9,"90631":0,"90632":0,"90633":0,"90638":8,"90703":12,"91709":16,"91710":18,"91745":8,"91746":9,"91748":11,"91765":13,"91789":15,"92801":9,"92802":11,"92805":9,"92806":8,"92807":10,"92808":11,"92821":5,"92822":6,"92823":7,"92831":5,"92832":6,"92833":7,"92834":6,"92835":7,"92836":8,"92837":8,"92838":8,"92861":11,"92865":10,"92866":11,"92867":11,"92868":12,"92869":14,"92870":9,"92871":10,"92885":10,"92886":11,"92887":13};
+function diyDeliveryCost(zip) {
+  if (!(zip in DIY_ZIP_MILES)) return 0;
+  return Math.round((DIY_DELIVERY_BASE + DIY_ZIP_MILES[zip] * DIY_DELIVERY_PER_MILE) * 100) / 100;
+}
+
+// City names by zip (the old per-zip DIY prices below are no longer used)
 var FULL_DELIVERY_ZONES = {
   '90631':{'city':'La Habra','cost':0},'90632':{'city':'La Habra','cost':0},'90633':{'city':'La Habra','cost':0},
   '92831':{'city':'Fullerton','cost':14},'92832':{'city':'Fullerton','cost':14},'92833':{'city':'Fullerton','cost':14},
@@ -2520,18 +2532,13 @@ function calculateDeliveryS2() {
     state.deliveryCity     = zip;
     if (cityEl) cityEl.textContent = (zone ? zone.city + ' \u2014 ' : '') + 'Delivery, design, setup and breakdown: ' + FULL_SERVICE_FEE_TEXT;
     if (detailsEl) detailsEl.textContent = 'Exact fee confirmed within 24 hours.';
-  } else if (zone) {
-    state.deliveryCost     = zone.cost;
-    state.deliveryCityLabel= zone.city;
-    state.deliveryCity     = zip;
-    if (cityEl) cityEl.textContent = zone.city + (zone.cost === 0 ? ' \u2014 Free delivery' : ' \u2014 $' + zone.cost + ' delivery fee');
-    if (detailsEl) detailsEl.textContent = '';
   } else {
-    state.deliveryCost     = 0;
-    state.deliveryCityLabel= 'Your area';
+    var dCost = diyDeliveryCost(zip);
+    state.deliveryCost     = dCost;
+    state.deliveryCityLabel= zone ? zone.city : 'Your area';
     state.deliveryCity     = zip;
-    if (cityEl) cityEl.textContent = 'We deliver to this area!';
-    if (detailsEl) detailsEl.textContent = 'Exact delivery fee confirmed upon booking.';
+    if (cityEl) cityEl.textContent = (zone ? zone.city + ' \u2014 ' : '') + (dCost ? 'Estimated delivery: $' + dCost.toFixed(2) : 'Delivery: ' + DIY_DELIVERY_TEXT);
+    if (detailsEl) detailsEl.textContent = 'DIY delivery is $15 plus $1.75 per mile from La Habra. Exact fee confirmed upon booking.';
   }
   if (resultEl) resultEl.style.display = 'block';
   hideError('step5-zip-error');
@@ -2626,7 +2633,7 @@ function buildQuote() {
       lines.push({ label: 'Delivery \u2014 ' + deliveryLabel, amount: state.deliveryCost });
       total += state.deliveryCost;
     } else if (state.deliveryCity) {
-      lines.push({ label: 'Delivery \u2014 ' + (deliveryLabel || state.deliveryCity), amount: 0, free: true });
+      lines.push({ label: 'Delivery \u2014 ' + (deliveryLabel || state.deliveryCity), rangeText: DIY_DELIVERY_TEXT });
     }
   }
 
@@ -2642,7 +2649,7 @@ function buildQuote() {
     else if (l.amount === null) amountStr = '';
     else if (l.notIncluded) amountStr = '<span style="color:#6b4c5e;font-style:italic;">Not included in this quote</span>';
     else if (l.free || l.amount === 0) amountStr = '<span style="color:#b32566;">Free</span>';
-    else amountStr = '$' + l.amount;
+    else amountStr = '$' + (l.amount % 1 ? l.amount.toFixed(2) : l.amount);
     html += '<div class="bk-line-item"><span>' + l.label + '</span><span>' + amountStr + '</span></div>';
   });
   if (state.experience === 'full') {
@@ -2652,7 +2659,7 @@ function buildQuote() {
     html += '<div class="bk-line-total"><span class="bk-total-label">Estimated total</span><span class="bk-total-amount">$' + (total + FULL_SERVICE_FEE_MIN) + '\u2013$' + (total + FULL_SERVICE_FEE_MAX) + '</span></div>';
     html += '<p style="font-size:12px;color:#6b4c5e;margin:8px 0 0;line-height:1.5;font-family:\'Inter\',sans-serif;">Final total, including the ' + FULL_SERVICE_FEE_TEXT + ' delivery, design, setup and breakdown fee, confirmed within 24 hours.</p>';
   } else {
-    html += '<div class="bk-line-total"><span class="bk-total-label">Estimated total</span><span class="bk-total-amount">$' + total + '</span></div>';
+    html += '<div class="bk-line-total"><span class="bk-total-label">Estimated total</span><span class="bk-total-amount">$' + (total % 1 ? total.toFixed(2) : total) + (state.deliveryCity && !state.deliveryCost ? ' + delivery' : '') + '</span></div>';
   }
   box.innerHTML = html;
 
@@ -2866,7 +2873,7 @@ renderProgress();
         set('hf-style',         s.tier ? s.tier.charAt(0).toUpperCase() + s.tier.slice(1) : '');
       }
       set('hf-total',         '$' + (typeof calculateTotal === 'function' ? calculateTotal() : 0));
-      set('hf-delivery',      s.experience === 'full' ? FULL_SERVICE_FEE_TEXT : (s.deliveryCost ? '$' + s.deliveryCost : ''));
+      set('hf-delivery',      s.experience === 'full' ? FULL_SERVICE_FEE_TEXT : (s.deliveryCost ? '$' + s.deliveryCost.toFixed(2) : (s.deliveryCity ? DIY_DELIVERY_TEXT : '')));
     } catch(e) {
       console.warn('bb: populateHiddenFields error:', e);
     }
@@ -2931,7 +2938,7 @@ function populateLeadFields() {
       state.collectionTotal
         ? '$' + state.collectionTotal + ' + ' + FULL_SERVICE_FEE_TEXT + ' delivery, design, setup and breakdown'
         : state.pkgPrice ? '$' + state.pkgPrice : '');
-    set('hf-delivery',      state.experience === 'full' ? FULL_SERVICE_FEE_TEXT : (state.deliveryCost || ''));
+    set('hf-delivery',      state.experience === 'full' ? FULL_SERVICE_FEE_TEXT : (state.deliveryCost ? '$' + state.deliveryCost.toFixed(2) : (state.deliveryCity ? DIY_DELIVERY_TEXT : '')));
   } catch(e) {
     console.warn('populateLeadFields:', e);
   }
@@ -3163,7 +3170,7 @@ function generatePDF() {
     if (state.experience === 'full') {
       addLine('Delivery, design, setup and breakdown', FULL_SERVICE_FEE_TEXT);
     } else if (dCity) {
-      addLine('Delivery \u2014 ' + dCity, dc ? '$' + dc : 'Free');
+      addLine('Delivery \u2014 ' + dCity, dc ? '$' + dc.toFixed(2) : DIY_DELIVERY_TEXT);
     }
 
     // Totals

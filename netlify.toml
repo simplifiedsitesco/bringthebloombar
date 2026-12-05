@@ -43,6 +43,12 @@
   force = true
 
 [[redirects]]
+  from = "/ai-info.html"
+  to = "https://bringthebloombar.com/ai-info"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/anaheim-bloom-bar-rentals.html"
   to = "https://bringthebloombar.com/anaheim-bloom-bar-rentals"
   status = 301
