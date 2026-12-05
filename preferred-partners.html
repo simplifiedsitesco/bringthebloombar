@@ -42,7 +42,10 @@
     .pp-list-head h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin: 0; }
     .pp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e6cfda; }
     .pp-entry { display: grid; gap: 1.25rem; padding: 2.75rem 0; border-bottom: 1px solid #e6cfda; }
-    .pp-num { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.1rem; color: var(--accent-dark); margin: 0 0 .5rem; }
+    .pp-list { counter-reset: pp; }
+    .pp-entry { counter-increment: pp; }
+    .pp-num::before { content: "0" counter(pp); }
+    .pp-num { display: block; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.1rem; color: var(--accent-dark); margin: 0 0 .5rem; }
     .pp-entry h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.1; margin: 0 0 .75rem; color: #2b2326; }
     .pp-meta { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0; }
     .pp-reason { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.3rem; line-height: 1.55; color: #2b2326; margin: 0 0 1rem; }
@@ -211,7 +214,7 @@
     </div>
     <ol class="pp-list">
       <li class="pp-entry">
-        <p class="pp-num" aria-hidden="true">01</p>
+        <span class="pp-num" aria-hidden="true"></span>
         <div>
           <h3>Renewable Farms</h3>
           <p class="pp-meta">Urban farm venue &middot; Anaheim and Aliso Viejo</p>
@@ -223,7 +226,7 @@
         </div>
       </li>
       <li class="pp-entry">
-        <p class="pp-num" aria-hidden="true">02</p>
+        <span class="pp-num" aria-hidden="true"></span>
         <div>
           <h3>Pali Wine Co.</h3>
           <p class="pp-meta">Winery tasting room &middot; Anaheim Packing District</p>
